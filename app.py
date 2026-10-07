@@ -16,7 +16,7 @@ from lib_embedding import (
 # Configuration de la page
 # ---------------------------------------------------------------------------
 st.set_page_config(
-    page_title="Recherche sémantique",
+    page_title="Moteur de recherche",
     page_icon="🔍",
     layout="wide",
 )
@@ -85,25 +85,25 @@ corpus = get_corpus()
 
 # Sidebar (doit être définie avant l'interface principale pour utiliser ses variables)
 with st.sidebar:
-    st.header("⚙️ Paramètres")
+    st.header("Paramètres")
     type_recherche = st.radio(
         "Type de recherche",
-        ["Sémantique (IA, Vecteurs)", "Lexicale (Mots-clés)"]
+        ["Sémantique (embedding)", "Lexicale (Mots-clés)"]
     )
     k = st.slider("Nombre de résultats", min_value=1, max_value=20, value=10)
     st.metric("Documents indexés", len(corpus))
-    if st.button("🔄 Vider le cache Streamlit"):
+    if st.button("Vider le cache Streamlit"):
         st.cache_data.clear()
         st.rerun()
 
 # ---------------------------------------------------------------------------
 # Interface principale
 # ---------------------------------------------------------------------------
-if type_recherche == "Sémantique (IA, Vecteurs)":
-    st.title("🧠 Recherche Sémantique")
-    st.caption("Le moteur cherche à comprendre le sens caché de votre question via l'IA.")
+if type_recherche == "Sémantique (embedding)":
+    st.title("Recherche sémantique")
+    st.caption("Le moteur calcule la similarité cosinus entre le vecteur de votre question et les vecteurs du corpus.")
 else:
-    st.title("🔤 Recherche Lexicale")
+    st.title("Recherche lexicale")
     st.caption("Le moteur cherche uniquement les mots exacts présents dans votre question.")
 
 # Avertissement si le corpus est vide
@@ -122,7 +122,7 @@ question = st.text_input(
 
 # Bouton de recherche
 if st.button("Rechercher", type="primary") and question.strip():
-    if type_recherche == "Sémantique (IA, Vecteurs)":
+    if type_recherche == "Sémantique (embedding)":
         with st.spinner("Recherche sémantique en cours..."):
             resultats = rechercher_top_k(client, question, corpus, k=k)
     else:
@@ -139,7 +139,7 @@ if st.button("Rechercher", type="primary") and question.strip():
                 with col1:
                     st.markdown(f"**{i}. {doc['texte']}**")
                 with col2:
-                    if type_recherche == "Sémantique (IA, Vecteurs)":
+                    if type_recherche == "Sémantique (embedding)":
                         st.metric("Score", f"{doc['score']:.3f}")
                         st.progress(min(max(doc["score"], 0.0), 1.0))
                     else:
