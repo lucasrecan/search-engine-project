@@ -14,7 +14,13 @@ VECTEURS = {
     "carotte": [0, 0, 1.0],
     "cheval": [1.0, 0.25, 0],
     "croquettes": [0.75, 0, 0.75],
+    "boeuf": [0.9, 0.15, 0.8],
     "cafard": [0.8, 0, 0],
+    "food truck": [0.1, 0.9, 0.9],
+    "bateau-restaurant": [0.1, 0.8, 0.8],
+    "safari": [0.8, 0.7, 0.1],
+    "ferme": [0.8, 0.1, 0.8],
+    "pique-nique": [0.1, 0.2, 0.8],
 }
 
 
@@ -39,7 +45,13 @@ def afficher_espace_3d() -> None:
         "banane": "tab:green",
         "carotte": "tab:green",
         "croquettes": "tab:red",
+        "boeuf": "tab:brown",
         "cafard": "tab:blue",
+        "food truck": "tab:pink",
+        "bateau-restaurant": "tab:pink",
+        "safari": "tab:olive",
+        "ferme": "tab:red",
+        "pique-nique": "tab:purple",
     }
 
     for mot, vecteur in VECTEURS.items():
@@ -72,7 +84,7 @@ def main() -> None:
     ]
 
     print("\nPaires les plus proches selon ces vecteurs :")
-    for score, mot_a, mot_b in sorted(similarites, reverse=True)[:5]:
+    for score, mot_a, mot_b in sorted(similarites, reverse=True)[:20]:
         print(f"  {mot_a} / {mot_b} : {score:.4f}")
 
     afficher_espace_3d()
