@@ -2,6 +2,7 @@ import numpy as np
 from openai import OpenAI
 import json
 import os
+from pathlib import Path
 from documents import corpus
 
 def similarite_cosinus(x, y):
@@ -37,8 +38,24 @@ def sauvegarder_cache(cache: dict, chemin: str) -> None:
     with open(chemin, "w", encoding="utf-8") as f:
         json.dump(cache, f, ensure_ascii=False)
 
+def charger_textes(sources: list[str]) -> list[str]:
+    """Lit les fichiers fournis et développe les dossiers en fichiers .txt."""
+    textes = []
+    for source in sources:
+        chemin = Path(source)
+        if chemin.is_dir():
+            fichiers = sorted(chemin.rglob("*.txt"))
+            textes.extend(fichier.read_text(encoding="utf-8") for fichier in fichiers)
+        elif chemin.is_file():
+            textes.append(chemin.read_text(encoding="utf-8"))
+        else:
+            textes.append(source)
+    return textes
+
+
 def indexer(client: OpenAI, textes: list[str], cache: dict) -> dict:
-    """Vectorise les textes absents du cache et met à jour le cache."""
+    """Vectorise les textes ou sources absents du cache et met à jour le cache."""
+    textes = charger_textes(textes)
     nouveaux = 0
     for t in textes:
         if t not in cache:
