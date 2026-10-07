@@ -4,10 +4,8 @@ import json
 import os
 import time
 from contextlib import contextmanager
+from documents import corpus
 
-# ---------------------------------------------------------------------------
-# Utilitaire de chronométrage
-# ---------------------------------------------------------------------------
 @contextmanager
 def chrono(label: str):
     """Mesure et affiche le temps d'exécution d'un bloc."""
@@ -16,9 +14,8 @@ def chrono(label: str):
     dt = time.perf_counter() - t0
     print(f"[chrono] {label:<40} {dt*1000:8.2f} ms")
 
-# ---------------------------------------------------------------------------
-# Fonctions métier
-# ---------------------------------------------------------------------------
+
+
 def similarite_cosinus(x, y):
     vec_x = np.array(x)
     vec_y = np.array(y)
@@ -88,25 +85,11 @@ def rechercher(client: OpenAI, question: str, cache: dict, k: int = 3) -> list[d
         for i in indices
     ]
 
-# ---------------------------------------------------------------------------
-# Programme principal
-# ---------------------------------------------------------------------------
+
+
 if __name__ == "__main__":
     with chrono("création du client OpenAI"):
         client = OpenAI(base_url="http://localhost:11434/v1", api_key="ollama")
-    
-    corpus_brut = [
-        "Comment puis-je conserver mes données Docker ?",
-        "Comment puis-je préserver les fichiers après la suppression d'un conteneur ?",
-        "Docker permet d'isoler les applications dans des conteneurs.",
-        "Le docker est un outil utilisé pour décharger des navires dans le port.",
-        "Comment faire un gâteau au chocolat ?",
-        "La recette de la tarte aux pommes est délicieuse.",
-        "Il faut faire fondre le beurre dans une poêle.",
-        "Les trous noirs déforment l'espace-temps.",
-        "La Terre tourne autour du Soleil en 365 jours.",
-        "Le joueur a marqué un but magnifique lors du match."
-    ]
     
     chemin_cache = "corpus.json"
     
@@ -114,7 +97,7 @@ if __name__ == "__main__":
         cache = charger_cache(chemin_cache)
     
     with chrono("indexation (appels Ollama inclus)"):
-        cache = indexer(client, corpus_brut, cache)
+        cache = indexer(client, corpus.corpus_brut, cache)
     
     with chrono("sauvegarde du cache JSON"):
         sauvegarder_cache(cache, chemin_cache)
