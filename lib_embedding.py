@@ -3,6 +3,7 @@ from openai import OpenAI
 import json
 import os
 from pathlib import Path
+import re
 from documents import corpus
 
 def similarite_cosinus(x, y):
@@ -75,6 +76,30 @@ def rechercher(client: OpenAI, question: str, cache: dict, k: int = 3) -> list[d
     return [
         {"texte": textes[i], "score": float(scores[i])}
         for i in indices
+    ]
+
+def recherche_lexicale(question: str, corpus: dict, k: int = 10) -> list[dict]:
+    """Recherche basique par mots-clés (lexicale)."""
+    mots_question = set(re.findall(r'\w+', question.lower()))
+    
+    if not mots_question:
+        return []
+
+    scores = []
+    textes = list(corpus.keys())
+    
+    for texte in textes:
+        mots_doc = set(re.findall(r'\w+', texte.lower()))
+        score = len(mots_question.intersection(mots_doc))
+        scores.append(score)
+        
+    scores = np.array(scores)
+    indices = np.argsort(scores)[::-1][:k]
+    
+    return [
+        {"texte": textes[i], "score": float(scores[i])}
+        for i in indices
+        if scores[i] > 0
     ]
 
 if __name__ == "__main__":

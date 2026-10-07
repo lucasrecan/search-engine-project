@@ -9,6 +9,7 @@ from lib_embedding import (
     charger_cache,
     sauvegarder_cache,
     indexer,
+    recherche_lexicale,
 )
 
 # ---------------------------------------------------------------------------
@@ -77,22 +78,33 @@ def rechercher_top_k(client, question: str, corpus: dict, k: int = 10):
     ]
 
 # ---------------------------------------------------------------------------
-# Interface
+# Initialisation
 # ---------------------------------------------------------------------------
-st.title("🔍 Recherche sémantique dans le corpus")
-st.caption("Posez une question en langage naturel, le moteur retourne les documents les plus proches.")
-
 client = get_client()
 corpus = get_corpus()
 
-# Sidebar
+# Sidebar (doit être définie avant l'interface principale pour utiliser ses variables)
 with st.sidebar:
     st.header("⚙️ Paramètres")
+    type_recherche = st.radio(
+        "Type de recherche",
+        ["Sémantique (IA, Vecteurs)", "Lexicale (Mots-clés)"]
+    )
     k = st.slider("Nombre de résultats", min_value=1, max_value=20, value=10)
     st.metric("Documents indexés", len(corpus))
     if st.button("🔄 Vider le cache Streamlit"):
         st.cache_data.clear()
         st.rerun()
+
+# ---------------------------------------------------------------------------
+# Interface principale
+# ---------------------------------------------------------------------------
+if type_recherche == "Sémantique (IA, Vecteurs)":
+    st.title("🧠 Recherche Sémantique")
+    st.caption("Le moteur cherche à comprendre le sens caché de votre question via l'IA.")
+else:
+    st.title("🔤 Recherche Lexicale")
+    st.caption("Le moteur cherche uniquement les mots exacts présents dans votre question.")
 
 # Avertissement si le corpus est vide
 if not corpus:
@@ -110,8 +122,12 @@ question = st.text_input(
 
 # Bouton de recherche
 if st.button("Rechercher", type="primary") and question.strip():
-    with st.spinner("Calcul de l'embedding de la question..."):
-        resultats = rechercher_top_k(client, question, corpus, k=k)
+    if type_recherche == "Sémantique (IA, Vecteurs)":
+        with st.spinner("Recherche sémantique en cours..."):
+            resultats = rechercher_top_k(client, question, corpus, k=k)
+    else:
+        with st.spinner("Recherche lexicale en cours..."):
+            resultats = recherche_lexicale(question, corpus, k=k)
 
     if not resultats:
         st.error("Aucun résultat trouvé.")
@@ -123,6 +139,8 @@ if st.button("Rechercher", type="primary") and question.strip():
                 with col1:
                     st.markdown(f"**{i}. {doc['texte']}**")
                 with col2:
-                    st.metric("Score", f"{doc['score']:.3f}")
-                # Barre de progression visuelle pour le score
-                st.progress(min(max(doc["score"], 0.0), 1.0))
+                    if type_recherche == "Sémantique (IA, Vecteurs)":
+                        st.metric("Score", f"{doc['score']:.3f}")
+                        st.progress(min(max(doc["score"], 0.0), 1.0))
+                    else:
+                        st.metric("Mots en commun", f"{int(doc['score'])}")
