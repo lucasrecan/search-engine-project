@@ -14,6 +14,7 @@ VECTEURS = {
     "carotte": [0, 0, 1.0],
     "cheval": [1.0, 0.25, 0],
     "croquettes": [0.75, 0, 0.75],
+    "cafard": [0.8, 0, 0],
 }
 
 
@@ -38,6 +39,7 @@ def afficher_espace_3d() -> None:
         "banane": "tab:green",
         "carotte": "tab:green",
         "croquettes": "tab:red",
+        "cafard": "tab:blue",
     }
 
     for mot, vecteur in VECTEURS.items():
