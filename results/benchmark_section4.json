@@ -1,0 +1,463 @@
+[
+  {
+    "id": "Q1",
+    "categorie": "Mots-clés exacts",
+    "requete": "base de données NoSQL orientée documents au format JSON",
+    "attendus_primaires": [
+      7
+    ],
+    "attendus_secondaires": [
+      6,
+      8,
+      9
+    ],
+    "note": "Les mots-clés du document MongoDB sont repris tels quels.",
+    "semantique": {
+      "resultats": [
+        {
+          "rang": 1,
+          "idx": 7,
+          "score": 0.8286606860321118,
+          "texte": "MongoDB est une base de données NoSQL orientée documents. Elle stocke les données au format BSON et est appréciée pour sa flexibilité de schéma."
+        },
+        {
+          "rang": 2,
+          "idx": 9,
+          "score": 0.6758884998669653,
+          "texte": "SQLite est une base de données relationnelle légère qui ne nécessite pas de serveur. Elle est embarquée dans de nombreuses applications mobiles."
+        },
+        {
+          "rang": 3,
+          "idx": 8,
+          "score": 0.6466612573859739,
+          "texte": "Redis est une base de données en mémoire, souvent utilisée comme cache ou comme courtier de messages pour sa rapidité exceptionnelle."
+        },
+        {
+          "rang": 4,
+          "idx": 19,
+          "score": 0.6435936285833117,
+          "texte": "GraphQL est un langage de requête pour les APIs qui permet aux clients de demander exactement les données dont ils ont besoin, en une seule requête."
+        },
+        {
+          "rang": 5,
+          "idx": 4,
+          "score": 0.6379372744641346,
+          "texte": "Java est un langage orienté objet qui s'exécute sur la machine virtuelle Java (JVM). Il est très répandu dans les applications d'entreprise."
+        }
+      ],
+      "top1_ok": true,
+      "premier_rang": 1,
+      "nb_trouves": 1,
+      "nb_attendus": 1,
+      "score_top1": 0.8286606860321118,
+      "latence_ms": 4143.140500178561
+    },
+    "lexicale": {
+      "resultats": [
+        {
+          "rang": 1,
+          "idx": 7,
+          "score": 8.0,
+          "texte": "MongoDB est une base de données NoSQL orientée documents. Elle stocke les données au format BSON et est appréciée pour sa flexibilité de schéma."
+        },
+        {
+          "rang": 2,
+          "idx": 51,
+          "score": 3.0,
+          "texte": "En photographie numérique, un capteur convertit la lumière en signaux qui sont ensuite enregistrés sous forme de données. La sensibilité ISO, l'ouverture du diaphragme et le temps de pose déterminent l'exposition. Une grande ouverture réduit la profondeur de champ, tandis qu'un temps court limite le flou de mouvement. Le format brut conserve davantage d'informations qu'une image déjà compressée. La balance des blancs corrige la dominante de couleur produite par l'éclairage. La composition, la lumière et le choix du moment restent aussi importants que les réglages techniques."
+        },
+        {
+          "rang": 3,
+          "idx": 6,
+          "score": 3.0,
+          "texte": "PostgreSQL est un système de gestion de base de données relationnelle, open source et réputé pour sa robustesse et sa conformité aux standards SQL."
+        },
+        {
+          "rang": 4,
+          "idx": 9,
+          "score": 3.0,
+          "texte": "SQLite est une base de données relationnelle légère qui ne nécessite pas de serveur. Elle est embarquée dans de nombreuses applications mobiles."
+        },
+        {
+          "rang": 5,
+          "idx": 30,
+          "score": 3.0,
+          "texte": "AWS (Amazon Web Services) est la principale plateforme de cloud computing, proposant des services de calcul, de stockage et de base de données à la demande."
+        }
+      ],
+      "top1_ok": true,
+      "premier_rang": 1,
+      "nb_trouves": 1,
+      "nb_attendus": 1,
+      "score_top1": 8.0,
+      "latence_ms": 0.8916999213397503
+    }
+  },
+  {
+    "id": "Q2",
+    "categorie": "Reformulation par synonymes",
+    "requete": "Technique qui rend un message incompréhensible sans le code secret permettant de le décoder",
+    "attendus_primaires": [
+      36
+    ],
+    "attendus_secondaires": [
+      52
+    ],
+    "note": "Aucun mot-clé du doc [36] n'apparaît : 'chiffrement/illisible/clé/déchiffrement' -> 'incompréhensible/code secret/décoder'.",
+    "semantique": {
+      "resultats": [
+        {
+          "rang": 1,
+          "idx": 21,
+          "score": 0.6675520833238444,
+          "texte": "La récursivité est une technique de programmation où une fonction s'appelle elle-même pour résoudre un problème en le divisant en sous-problèmes plus petits."
+        },
+        {
+          "rang": 2,
+          "idx": 8,
+          "score": 0.6662468479110613,
+          "texte": "Redis est une base de données en mémoire, souvent utilisée comme cache ou comme courtier de messages pour sa rapidité exceptionnelle."
+        },
+        {
+          "rang": 3,
+          "idx": 2,
+          "score": 0.6658603887855344,
+          "texte": "Rust est un langage de programmation compilé qui garantit la sécurité mémoire sans avoir recours à un ramasse-miettes. Il est apprécié pour la performance et la fiabilité."
+        },
+        {
+          "rang": 4,
+          "idx": 25,
+          "score": 0.6514758550694901,
+          "texte": "Un algorithme est une suite finie et ordonnée d'instructions permettant de résoudre un problème. Sa complexité est souvent exprimée en notation Big O."
+        },
+        {
+          "rang": 5,
+          "idx": 24,
+          "score": 0.6443990716149616,
+          "texte": "La programmation asynchrone permet d'exécuter des opérations longues (comme des requêtes réseau) sans bloquer le fil d'exécution principal."
+        }
+      ],
+      "top1_ok": false,
+      "premier_rang": null,
+      "nb_trouves": 0,
+      "nb_attendus": 1,
+      "score_top1": 0.6675520833238444,
+      "latence_ms": 18.919500056654215
+    },
+    "lexicale": {
+      "resultats": [
+        {
+          "rang": 1,
+          "idx": 49,
+          "score": 6.0,
+          "texte": "Un vaccin prépare le système immunitaire à reconnaître un agent infectieux sans provoquer la maladie correspondante dans les conditions normales d'utilisation. Il présente un antigène ou une information permettant de le produire. Les cellules immunitaires développent alors une mémoire qui accélère la réponse lors d'une exposition ultérieure. L'efficacité dépend de la réponse individuelle, du vaccin et de l'évolution du micro-organisme. Les campagnes de vaccination réduisent les formes graves et limitent parfois la circulation d'un agent pathogène. La surveillance des effets indésirables fait partie du suivi médical."
+        },
+        {
+          "rang": 2,
+          "idx": 57,
+          "score": 4.0,
+          "texte": "Un orage se développe lorsqu'une atmosphère instable permet à de l'air chaud et humide de s'élever rapidement. La condensation forme un nuage cumulonimbus qui peut contenir de fortes ascendances et descendances. Les différences de charge électrique dans le nuage favorisent la foudre. Les précipitations intenses peuvent provoquer des ruissellements ou des crues soudaines. Les radars météorologiques suivent la structure et le déplacement des cellules orageuses. En cas d'alerte, il est conseillé de se mettre à l'abri et d'éviter les zones exposées."
+        },
+        {
+          "rang": 3,
+          "idx": 51,
+          "score": 4.0,
+          "texte": "En photographie numérique, un capteur convertit la lumière en signaux qui sont ensuite enregistrés sous forme de données. La sensibilité ISO, l'ouverture du diaphragme et le temps de pose déterminent l'exposition. Une grande ouverture réduit la profondeur de champ, tandis qu'un temps court limite le flou de mouvement. Le format brut conserve davantage d'informations qu'une image déjà compressée. La balance des blancs corrige la dominante de couleur produite par l'éclairage. La composition, la lumière et le choix du moment restent aussi importants que les réglages techniques."
+        },
+        {
+          "rang": 4,
+          "idx": 34,
+          "score": 4.0,
+          "texte": "Le machine learning est un domaine de l'intelligence artificielle où les algorithmes apprennent à partir de données, sans être explicitement programmés pour chaque tâche."
+        },
+        {
+          "rang": 5,
+          "idx": 40,
+          "score": 4.0,
+          "texte": "Les océans jouent un rôle majeur dans la régulation du climat. Ils absorbent une partie de la chaleur reçue par la Terre ainsi qu'une quantité importante du dioxyde de carbone atmosphérique. Les courants marins redistribuent cette énergie entre les régions et influencent les températures côtières. Le réchauffement de l'eau provoque une dilatation thermique qui contribue à l'élévation du niveau marin. L'acidification liée au carbone dissous fragilise certains organismes à coquille. La surveillance repose sur des satellites, des bouées, des navires et des robots sous-marins autonomes."
+        }
+      ],
+      "top1_ok": false,
+      "premier_rang": null,
+      "nb_trouves": 0,
+      "nb_attendus": 1,
+      "score_top1": 6.0,
+      "latence_ms": 1.796400174498558
+    }
+  },
+  {
+    "id": "Q3",
+    "categorie": "Même idée, mots très différents",
+    "requete": "Comment faire tourner mon logiciel partout de la même façon sans installer un OS complet ?",
+    "attendus_primaires": [
+      10,
+      12
+    ],
+    "attendus_secondaires": [
+      13
+    ],
+    "note": "Exprime le besoin de portabilité/isolation sans mentionner 'Docker', 'conteneur', 'dépendances' ni 'machine virtuelle'.",
+    "semantique": {
+      "resultats": [
+        {
+          "rang": 1,
+          "idx": 12,
+          "score": 0.6538893137988121,
+          "texte": "Un conteneur est une unité légère et isolée qui embarque une application et toutes ses dépendances. Contrairement à une machine virtuelle, il partage le noyau du système hôte."
+        },
+        {
+          "rang": 2,
+          "idx": 25,
+          "score": 0.623623336893241,
+          "texte": "Un algorithme est une suite finie et ordonnée d'instructions permettant de résoudre un problème. Sa complexité est souvent exprimée en notation Big O."
+        },
+        {
+          "rang": 3,
+          "idx": 2,
+          "score": 0.6194126305622416,
+          "texte": "Rust est un langage de programmation compilé qui garantit la sécurité mémoire sans avoir recours à un ramasse-miettes. Il est apprécié pour la performance et la fiabilité."
+        },
+        {
+          "rang": 4,
+          "idx": 33,
+          "score": 0.6184212296944952,
+          "texte": "Le serverless est un modèle d'exécution dans le cloud où le fournisseur gère automatiquement l'infrastructure, et où l'on ne paie que le temps d'exécution du code."
+        },
+        {
+          "rang": 5,
+          "idx": 28,
+          "score": 0.6096280183954611,
+          "texte": "Le CI/CD (intégration et déploiement continus) est une pratique qui automatise les tests et le déploiement du code à chaque modification."
+        }
+      ],
+      "top1_ok": true,
+      "premier_rang": 1,
+      "nb_trouves": 1,
+      "nb_attendus": 2,
+      "score_top1": 0.6538893137988121,
+      "latence_ms": 22.743300069123507
+    },
+    "lexicale": {
+      "resultats": [
+        {
+          "rang": 1,
+          "idx": 49,
+          "score": 4.0,
+          "texte": "Un vaccin prépare le système immunitaire à reconnaître un agent infectieux sans provoquer la maladie correspondante dans les conditions normales d'utilisation. Il présente un antigène ou une information permettant de le produire. Les cellules immunitaires développent alors une mémoire qui accélère la réponse lors d'une exposition ultérieure. L'efficacité dépend de la réponse individuelle, du vaccin et de l'évolution du micro-organisme. Les campagnes de vaccination réduisent les formes graves et limitent parfois la circulation d'un agent pathogène. La surveillance des effets indésirables fait partie du suivi médical."
+        },
+        {
+          "rang": 2,
+          "idx": 21,
+          "score": 4.0,
+          "texte": "La récursivité est une technique de programmation où une fonction s'appelle elle-même pour résoudre un problème en le divisant en sous-problèmes plus petits."
+        },
+        {
+          "rang": 3,
+          "idx": 2,
+          "score": 4.0,
+          "texte": "Rust est un langage de programmation compilé qui garantit la sécurité mémoire sans avoir recours à un ramasse-miettes. Il est apprécié pour la performance et la fiabilité."
+        },
+        {
+          "rang": 4,
+          "idx": 52,
+          "score": 3.0,
+          "texte": "La protection des données personnelles encadre la collecte et l'utilisation d'informations relatives aux personnes. Une organisation doit définir la finalité d'un traitement, limiter les données collectées et les conserver pendant une durée justifiée. Les personnes concernées disposent notamment de droits d'accès, de rectification et parfois d'effacement. La sécurité comprend la gestion des accès, le chiffrement, les sauvegardes et la détection des incidents. Une politique claire aide les utilisateurs à comprendre les usages de leurs données et réduit les risques liés à la divulgation ou au détournement."
+        },
+        {
+          "rang": 5,
+          "idx": 56,
+          "score": 3.0,
+          "texte": "Les sports d'endurance sollicitent les systèmes cardiovasculaire, respiratoire et musculaire pendant une durée prolongée. L'entraînement régulier améliore progressivement la capacité à utiliser l'oxygène et à maintenir un effort. Les séances varient selon l'intensité, la durée et le temps de récupération. Une alimentation adaptée fournit de l'énergie et favorise la réparation des tissus. Le sommeil participe à la progression autant que les exercices. Une augmentation trop rapide de la charge peut provoquer fatigue ou blessure, d'où l'intérêt de suivre les sensations et les performances."
+        }
+      ],
+      "top1_ok": false,
+      "premier_rang": null,
+      "nb_trouves": 0,
+      "nb_attendus": 2,
+      "score_top1": 4.0,
+      "latence_ms": 1.4713001437485218
+    }
+  },
+  {
+    "id": "Q4",
+    "categorie": "Hors corpus",
+    "requete": "Quelles sont les règles du jeu d'échecs pour effectuer un roque ?",
+    "attendus_primaires": [],
+    "attendus_secondaires": [],
+    "note": "Aucun document du corpus ne parle d'échecs. Sert à observer le score max retourné quand rien n'est pertinent.",
+    "semantique": {
+      "resultats": [
+        {
+          "rang": 1,
+          "idx": 56,
+          "score": 0.6166500952374148,
+          "texte": "Les sports d'endurance sollicitent les systèmes cardiovasculaire, respiratoire et musculaire pendant une durée prolongée. L'entraînement régulier améliore progressivement la capacité à utiliser l'oxygène et à maintenir un effort. Les séances varient selon l'intensité, la durée et le temps de récupération. Une alimentation adaptée fournit de l'énergie et favorise la réparation des tissus. Le sommeil participe à la progression autant que les exercices. Une augmentation trop rapide de la charge peut provoquer fatigue ou blessure, d'où l'intérêt de suivre les sensations et les performances."
+        },
+        {
+          "rang": 2,
+          "idx": 8,
+          "score": 0.6115176130073048,
+          "texte": "Redis est une base de données en mémoire, souvent utilisée comme cache ou comme courtier de messages pour sa rapidité exceptionnelle."
+        },
+        {
+          "rang": 3,
+          "idx": 45,
+          "score": 0.5991236916008311,
+          "texte": "L'économie circulaire cherche à limiter l'extraction de ressources et la production de déchets. Elle repose sur la réparation, le réemploi, la réutilisation, le recyclage et l'allongement de la durée de vie des objets. La conception joue un rôle déterminant : un produit démontable est plus facile à réparer et à valoriser. Les entreprises peuvent développer des modèles fondés sur la location, la mutualisation ou la vente de services. La mesure des flux de matière et d'énergie permet d'identifier les pertes. Cette approche nécessite aussi des filières locales de collecte et de transformation."
+        },
+        {
+          "rang": 4,
+          "idx": 51,
+          "score": 0.5982795239691678,
+          "texte": "En photographie numérique, un capteur convertit la lumière en signaux qui sont ensuite enregistrés sous forme de données. La sensibilité ISO, l'ouverture du diaphragme et le temps de pose déterminent l'exposition. Une grande ouverture réduit la profondeur de champ, tandis qu'un temps court limite le flou de mouvement. Le format brut conserve davantage d'informations qu'une image déjà compressée. La balance des blancs corrige la dominante de couleur produite par l'éclairage. La composition, la lumière et le choix du moment restent aussi importants que les réglages techniques."
+        },
+        {
+          "rang": 5,
+          "idx": 52,
+          "score": 0.5967326611809298,
+          "texte": "La protection des données personnelles encadre la collecte et l'utilisation d'informations relatives aux personnes. Une organisation doit définir la finalité d'un traitement, limiter les données collectées et les conserver pendant une durée justifiée. Les personnes concernées disposent notamment de droits d'accès, de rectification et parfois d'effacement. La sécurité comprend la gestion des accès, le chiffrement, les sauvegardes et la détection des incidents. Une politique claire aide les utilisateurs à comprendre les usages de leurs données et réduit les risques liés à la divulgation ou au détournement."
+        }
+      ],
+      "top1_ok": null,
+      "premier_rang": null,
+      "nb_trouves": 0,
+      "nb_attendus": 0,
+      "score_top1": 0.6166500952374148,
+      "latence_ms": 21.150500047951937
+    },
+    "lexicale": {
+      "resultats": [
+        {
+          "rang": 1,
+          "idx": 51,
+          "score": 5.0,
+          "texte": "En photographie numérique, un capteur convertit la lumière en signaux qui sont ensuite enregistrés sous forme de données. La sensibilité ISO, l'ouverture du diaphragme et le temps de pose déterminent l'exposition. Une grande ouverture réduit la profondeur de champ, tandis qu'un temps court limite le flou de mouvement. Le format brut conserve davantage d'informations qu'une image déjà compressée. La balance des blancs corrige la dominante de couleur produite par l'éclairage. La composition, la lumière et le choix du moment restent aussi importants que les réglages techniques."
+        },
+        {
+          "rang": 2,
+          "idx": 46,
+          "score": 5.0,
+          "texte": "Un volcan se forme lorsqu'un magma remonte vers la surface de la Terre. La viscosité du magma, sa température et sa teneur en gaz influencent le type d'éruption. Les laves fluides peuvent s'écouler sur de longues distances, tandis qu'un magma visqueux favorise l'accumulation de pression et les explosions. Les cendres volcaniques peuvent perturber l'aviation et l'agriculture, mais les matériaux volcaniques enrichissent parfois les sols. Les observatoires suivent les séismes, les déformations du terrain et les émissions de gaz pour détecter les signes d'activité."
+        },
+        {
+          "rang": 3,
+          "idx": 39,
+          "score": 4.0,
+          "texte": "Une forêt est un écosystème complexe où les arbres, les plantes, les champignons, les animaux et les micro-organismes interagissent. Les racines stabilisent les sols et participent au cycle de l'eau. Les feuilles capturent le dioxyde de carbone et produisent de l'oxygène par photosynthèse. Une forêt ancienne offre souvent davantage d'habitats qu'une plantation uniforme. La fragmentation des milieux perturbe les déplacements des espèces et réduit la biodiversité. La gestion durable cherche à produire du bois tout en préservant les sols, les cours d'eau et les habitats. Les corridors écologiques relient les espaces naturels isolés."
+        },
+        {
+          "rang": 4,
+          "idx": 42,
+          "score": 4.0,
+          "texte": "L'architecture bioclimatique cherche à réduire les besoins énergétiques d'un bâtiment en tirant parti de son environnement. L'orientation des pièces, la forme du bâtiment et la taille des ouvertures influencent les apports solaires. Une isolation continue limite les pertes de chaleur en hiver et les surchauffes en été. La ventilation naturelle peut renouveler l'air grâce à la différence de température entre les façades. Les matériaux possèdent aussi une capacité de stockage thermique. Une conception réussie combine confort des occupants, sobriété énergétique, qualité de l'air et adaptation au climat local."
+        },
+        {
+          "rang": 5,
+          "idx": 47,
+          "score": 4.0,
+          "texte": "L'acoustique musicale étudie la production et la perception des sons. La fréquence détermine principalement la hauteur d'une note, tandis que l'amplitude influence son intensité. Le timbre dépend de la forme de l'onde et de la présence d'harmoniques. La caisse d'un instrument peut amplifier certaines fréquences et en atténuer d'autres. Dans une salle de concert, les réflexions sur les murs contribuent à la réverbération. Les ingénieurs utilisent des mesures et des simulations pour équilibrer clarté, puissance et sensation d'espace pour le public."
+        }
+      ],
+      "top1_ok": null,
+      "premier_rang": null,
+      "nb_trouves": 0,
+      "nb_attendus": 0,
+      "score_top1": 5.0,
+      "latence_ms": 1.002799952402711
+    }
+  },
+  {
+    "id": "Q5",
+    "categorie": "Requête ambiguë (polysémie)",
+    "requete": "Comment concevoir une bonne architecture ?",
+    "attendus_primaires": [
+      26,
+      27,
+      42
+    ],
+    "attendus_secondaires": [
+      18
+    ],
+    "note": "Le mot 'architecture' est polysémique : architecture logicielle ([26], [27], [18]) et bâtiment ([42]).",
+    "semantique": {
+      "resultats": [
+        {
+          "rang": 1,
+          "idx": 42,
+          "score": 0.661357804639643,
+          "texte": "L'architecture bioclimatique cherche à réduire les besoins énergétiques d'un bâtiment en tirant parti de son environnement. L'orientation des pièces, la forme du bâtiment et la taille des ouvertures influencent les apports solaires. Une isolation continue limite les pertes de chaleur en hiver et les surchauffes en été. La ventilation naturelle peut renouveler l'air grâce à la différence de température entre les façades. Les matériaux possèdent aussi une capacité de stockage thermique. Une conception réussie combine confort des occupants, sobriété énergétique, qualité de l'air et adaptation au climat local."
+        },
+        {
+          "rang": 2,
+          "idx": 27,
+          "score": 0.629568261000869,
+          "texte": "Une architecture monolithique regroupe toutes les fonctionnalités d'une application dans un seul déployable. Elle est plus simple à développer au début mais plus difficile à faire évoluer."
+        },
+        {
+          "rang": 3,
+          "idx": 8,
+          "score": 0.589198011331402,
+          "texte": "Redis est une base de données en mémoire, souvent utilisée comme cache ou comme courtier de messages pour sa rapidité exceptionnelle."
+        },
+        {
+          "rang": 4,
+          "idx": 45,
+          "score": 0.5876517557795339,
+          "texte": "L'économie circulaire cherche à limiter l'extraction de ressources et la production de déchets. Elle repose sur la réparation, le réemploi, la réutilisation, le recyclage et l'allongement de la durée de vie des objets. La conception joue un rôle déterminant : un produit démontable est plus facile à réparer et à valoriser. Les entreprises peuvent développer des modèles fondés sur la location, la mutualisation ou la vente de services. La mesure des flux de matière et d'énergie permet d'identifier les pertes. Cette approche nécessite aussi des filières locales de collecte et de transformation."
+        },
+        {
+          "rang": 5,
+          "idx": 41,
+          "score": 0.5867550539008016,
+          "texte": "L'imprimerie à caractères mobiles a transformé la circulation des idées en Europe. La reproduction plus rapide des livres a réduit leur coût et a favorisé l'alphabétisation. Les textes religieux, scientifiques et politiques ont pu atteindre un public plus large. Les ateliers d'imprimeurs ont développé des méthodes de composition, de correction et de distribution. Cette évolution n'a pas supprimé les manuscrits, mais elle a changé l'équilibre entre oralité, écriture et lecture. La diffusion des cartes, des journaux et des ouvrages techniques a également accéléré les échanges entre savants et artisans."
+        }
+      ],
+      "top1_ok": true,
+      "premier_rang": 1,
+      "nb_trouves": 2,
+      "nb_attendus": 3,
+      "score_top1": 0.661357804639643,
+      "latence_ms": 53.778599947690964
+    },
+    "lexicale": {
+      "resultats": [
+        {
+          "rang": 1,
+          "idx": 42,
+          "score": 2.0,
+          "texte": "L'architecture bioclimatique cherche à réduire les besoins énergétiques d'un bâtiment en tirant parti de son environnement. L'orientation des pièces, la forme du bâtiment et la taille des ouvertures influencent les apports solaires. Une isolation continue limite les pertes de chaleur en hiver et les surchauffes en été. La ventilation naturelle peut renouveler l'air grâce à la différence de température entre les façades. Les matériaux possèdent aussi une capacité de stockage thermique. Une conception réussie combine confort des occupants, sobriété énergétique, qualité de l'air et adaptation au climat local."
+        },
+        {
+          "rang": 2,
+          "idx": 26,
+          "score": 2.0,
+          "texte": "L'architecture microservices consiste à découper une application en plusieurs services indépendants, chacun responsable d'une fonctionnalité précise et communiquant via des APIs."
+        },
+        {
+          "rang": 3,
+          "idx": 27,
+          "score": 2.0,
+          "texte": "Une architecture monolithique regroupe toutes les fonctionnalités d'une application dans un seul déployable. Elle est plus simple à développer au début mais plus difficile à faire évoluer."
+        },
+        {
+          "rang": 4,
+          "idx": 54,
+          "score": 1.0,
+          "texte": "L'hydrogène peut servir de vecteur énergétique pour stocker ou transporter de l'énergie. Il n'est pas extrait comme une ressource fossile : il faut le produire à partir d'eau, de gaz ou d'autres composés. L'électrolyse utilise de l'électricité pour séparer l'eau en hydrogène et en oxygène. Dans une pile à combustible, l'hydrogène réagit avec l'oxygène et produit de l'électricité, de la chaleur et de l'eau. Le bilan environnemental dépend de la méthode de production, du transport et du rendement global de la chaîne."
+        },
+        {
+          "rang": 5,
+          "idx": 55,
+          "score": 1.0,
+          "texte": "Le roman policier s'organise souvent autour d'une énigme, d'indices et d'une enquête. Le lecteur reçoit des informations qui peuvent l'aider à formuler des hypothèses, mais certaines sont volontairement ambiguës. Le détective observe les comportements, compare les témoignages et reconstruit une chronologie. Le genre peut aussi interroger la justice, les inégalités et les motivations humaines. Dans le roman noir, l'atmosphère sociale et morale occupe une place importante. Les récits contemporains mélangent fréquemment enquête, science-fiction, histoire et analyse psychologique."
+        }
+      ],
+      "top1_ok": true,
+      "premier_rang": 1,
+      "nb_trouves": 3,
+      "nb_attendus": 3,
+      "score_top1": 2.0,
+      "latence_ms": 0.8825000841170549
+    }
+  }
+]
