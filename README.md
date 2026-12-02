@@ -1,5 +1,5 @@
 # search-engine-project
-R5A12 - Modélisations mathématiques
+Moteur de recherche Python utilisant des embeddings Ollama (nomic-embed-text) pour indexer un corpus textuel et retrouver les documents les plus proches d’une requête via la similarité cosinus. Compare aussi recherche sémantique et recherche lexicale, avec une interface Streamlit.
 
 ## Création d’un environnement virtuel
 
