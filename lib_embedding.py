@@ -78,6 +78,39 @@ def rechercher(client: OpenAI, question: str, cache: dict, k: int = 3) -> list[d
         for i in indices
     ]
 
+def rechercher_top_k(client: OpenAI, question: str, corpus: dict, k: int = 10):
+    """
+    Retourne les k documents les plus proches de la question.
+    Utilise un produit matriciel pour calculer toutes les similarités
+    d'un coup, au lieu d'une boucle Python.
+    """
+    if not corpus:
+        return []
+
+    v_question = np.array(vectoriser(client, question, "query"), dtype=np.float32)
+
+    textes = list(corpus.keys())
+    matrice = np.array([corpus[t] for t in textes], dtype=np.float32)
+    normes = np.linalg.norm(matrice, axis=1, keepdims=True)
+    normes[normes == 0] = 1.0
+    matrice_norm = matrice / normes
+
+    # Normaliser la question
+    norme_q = np.linalg.norm(v_question)
+    if norme_q == 0:
+        return []
+    v_question_norm = v_question / norme_q
+
+    # Calcul de toutes les similarités cosinus d'un coup
+    scores = matrice_norm @ v_question_norm
+
+    indices = np.argsort(scores)[::-1][:k]
+
+    return [
+        {"texte": textes[i], "score": float(scores[i])}
+        for i in indices
+    ]
+
 def recherche_lexicale(question: str, corpus: dict, k: int = 10) -> list[dict]:
     """Recherche basique par mots-clés (lexicale)."""
     mots_question = set(re.findall(r'\w+', question.lower()))

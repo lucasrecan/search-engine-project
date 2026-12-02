@@ -2,14 +2,10 @@ import streamlit as st
 import numpy as np
 from openai import OpenAI
 
-# Import de vos fonctions existantes
 from lib_embedding import (
-    similarite_cosinus,
-    vectoriser,
     charger_cache,
-    sauvegarder_cache,
-    indexer,
     recherche_lexicale,
+    rechercher_top_k,
 )
 
 # ---------------------------------------------------------------------------
@@ -39,51 +35,12 @@ def get_corpus(chemin: str = "corpus.json"):
     return charger_cache(chemin)
 
 # ---------------------------------------------------------------------------
-# Fonction de recherche vectorisée
-# ---------------------------------------------------------------------------
-def rechercher_top_k(client, question: str, corpus: dict, k: int = 10):
-    """
-    Retourne les k documents les plus proches de la question.
-    Utilise un produit matriciel pour calculer toutes les similarités
-    d'un coup, au lieu d'une boucle Python.
-    """
-    if not corpus:
-        return []
-
-    # 1. Vectoriser la question
-    v_question = np.array(vectoriser(client, question, "query"), dtype=np.float32)
-
-    # 2. Construire la matrice des documents et la normaliser
-    textes = list(corpus.keys())
-    matrice = np.array([corpus[t] for t in textes], dtype=np.float32)
-    normes = np.linalg.norm(matrice, axis=1, keepdims=True)
-    normes[normes == 0] = 1.0
-    matrice_norm = matrice / normes
-
-    # 3. Normaliser la question
-    norme_q = np.linalg.norm(v_question)
-    if norme_q == 0:
-        return []
-    v_question_norm = v_question / norme_q
-
-    # 4. Calcul de toutes les similarités cosinus d'un coup
-    scores = matrice_norm @ v_question_norm
-
-    # 5. Trier et prendre les k meilleurs
-    indices = np.argsort(scores)[::-1][:k]
-
-    return [
-        {"texte": textes[i], "score": float(scores[i])}
-        for i in indices
-    ]
-
-# ---------------------------------------------------------------------------
 # Initialisation
 # ---------------------------------------------------------------------------
 client = get_client()
 corpus = get_corpus()
 
-# Sidebar (doit être définie avant l'interface principale pour utiliser ses variables)
+# Sidebar
 with st.sidebar:
     st.header("Paramètres")
     type_recherche = st.radio(
