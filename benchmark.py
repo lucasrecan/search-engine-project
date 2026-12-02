@@ -152,7 +152,7 @@ for q in REQUETES:
 
 
 # Sauvegarde JSON
-json_path = "results/benchmark_section4.json"
+json_path = "results/benchmark.json"
 with open(json_path, "w", encoding="utf-8") as f:
     json.dump(resultats_complets, f, ensure_ascii=False, indent=2)
 print(f"JSON sauvegardé -> {json_path}")
@@ -260,7 +260,7 @@ for r in resultats_complets:
         "",
     ]
 
-md_path = "results/benchmark_section4.md"
+md_path = "results/benchmark.md"
 with open(md_path, "w", encoding="utf-8") as f:
     f.write("\n".join(md_lines))
 print(f"Markdown sauvegardé -> {md_path}")
