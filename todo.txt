@@ -1,9 +1,0 @@
-d'autres similarités : 
-	produits scalaires, mais il faut normaliser les vecteurs d'abord. Alternative la plus courante car gain de temps
-	distance euclidienne (doit donner un classement identique à la similarité cosinus si vecteurs normalisés. 
-	le plus courant : produit scalaire sur index HNSW 
-	
-voir comment font les moteurs de recherche pour être encore plus rapide que nous
-interface
-
-indexer par phrase dans des longs documents ?
